@@ -1,0 +1,16 @@
+@ChurchManager.Api_HostAddress = http://localhost:5099
+
+POST {{ChurchManager.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "Admin@123"
+}
+
+###
+
+GET {{ChurchManager.Api_HostAddress}}/api/parametres-generaux/devises
+Accept: application/json
+
+###

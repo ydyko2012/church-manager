@@ -1,0 +1,65 @@
+name: CI - ChurchManager API
+
+on:
+  push:
+    branches: [ "main", "develop" ]
+  pull_request:
+    branches: [ "main", "develop" ]
+
+jobs:
+  build-and-test:
+    name: Build & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore all dependencies
+        run: dotnet restore ChurchManager.sln
+
+      - name: Build solution
+        run: dotnet build ChurchManager.sln --no-restore --configuration Release
+
+      - name: Run integration tests
+        run: >
+          dotnet test ChurchManager.sln
+          --no-build
+          --configuration Release
+          --logger "trx;LogFileName=test-results.trx"
+          --results-directory ./TestResults
+
+      - name: Publish test results
+        uses: dorny/test-reporter@v1
+        if: success() || failure()
+        with:
+          name: Integration Tests
+          path: TestResults/test-results.trx
+          reporter: dotnet-trx
+
+  lint-check:
+    name: Format Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore dependencies
+        run: dotnet restore ChurchManager.sln
+
+      - name: Check code format
+        run: >
+          dotnet format ChurchManager.Api/ChurchManager.Api.csproj
+          --verify-no-changes
+          --severity warn
