@@ -1,0 +1,22 @@
+## Exclure les artefacts de build locaux
+bin/
+obj/
+
+## Exclure les paramètres sensibles locaux
+appsettings.Development.json
+appsettings.Local.json
+
+## Exclure les fichiers Git et IDE
+.git/
+.gitignore
+.vs/
+.vscode/
+*.user
+*.suo
+
+## Exclure les dossiers de test
+**/*.Tests/
+**/*Tests*/
+
+## Exclure les fichiers de documentation
+*.md

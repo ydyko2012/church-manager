@@ -1,0 +1,22 @@
+# Secrets locaux – ne jamais committer
+.env
+.env.local
+.env.*.local
+
+# Artefacts de build .NET
+**/bin/
+**/obj/
+
+# Rider / VS / VSCode
+.vs/
+.vscode/
+*.user
+*.suo
+.idea/
+
+# Logs
+*.log
+
+# Certificats de dev
+*.pfx
+*.pem

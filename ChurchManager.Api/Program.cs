@@ -1,5 +1,6 @@
-using System.Text;
+﻿using System.Text;
 using System.Text.Json.Serialization;
+using ChurchManager.Api.Authorization;
 using ChurchManager.Api.Data;
 using ChurchManager.Api.Models.Auth;
 using ChurchManager.Api.Services.Auth;
@@ -7,6 +8,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,7 +20,47 @@ builder.Services.AddControllers()
     });
 
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "Church Manager API",
+        Version = "v1",
+        Description = "API de gestion d'église — Membres, Événements, Authentification, Paramètres",
+        Contact = new OpenApiContact
+        {
+            Name = "Church Manager",
+            Email = "admin@churchmanager.local"
+        }
+    });
+
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        Scheme = "Bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "Saisissez votre token JWT.\n\nExemple : **eyJhbGciOiJIUzI1NiIsInR5cCI...**"
+    });
+
+    options.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Type = ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            Array.Empty<string>()
+        }
+    });
+});
+
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("ConnectionStrings:DefaultConnection is missing in configuration.");
 builder.Services.AddDbContext<ChurchManagerContext>(options =>
@@ -44,14 +86,33 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy(AuthorizationPolicies.CanRead,
+        policy => policy.RequireClaim(AuthorizationPolicies.PermissionClaimType, "READ"));
+
+    options.AddPolicy(AuthorizationPolicies.CanCreate,
+        policy => policy.RequireClaim(AuthorizationPolicies.PermissionClaimType, "CREATE"));
+
+    options.AddPolicy(AuthorizationPolicies.CanUpdate,
+        policy => policy.RequireClaim(AuthorizationPolicies.PermissionClaimType, "UPDATE"));
+
+    options.AddPolicy(AuthorizationPolicies.CanDelete,
+        policy => policy.RequireClaim(AuthorizationPolicies.PermissionClaimType, "DELETE"));
+});
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
+if (!app.Environment.IsProduction())
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/swagger/v1/swagger.json", "Church Manager API v1");
+        options.RoutePrefix = "swagger";
+        options.DocumentTitle = "Church Manager API";
+        options.ConfigObject.AdditionalItems["persistAuthorization"] = true;
+    });
 }
 
 app.UseHttpsRedirection();

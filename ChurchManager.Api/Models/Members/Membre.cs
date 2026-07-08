@@ -16,6 +16,14 @@ public class Membre
     public DateTime? DateFin { get; set; }
     public bool EstActif { get; set; } = true;
     public int? Questionnaire { get; set; }
+    
+    // Nouveaux champs Phase 1
+    public DateTime? DateBaptemeEau { get; set; }
+    public DateTime? DateBaptemeFeu { get; set; }
+    public string? Fonction { get; set; }
+    public int? ProfessionId { get; set; }
+    public int? EstUnEnfant { get; set; }
+    
     public DateTime DateCreated { get; set; } = DateTime.UtcNow;
     public DateTime? DateModified { get; set; }
     public int? UserId { get; set; }

@@ -457,3 +457,4 @@ C:\Mes Projets\Church Maagement\ChurchManager.Api.IntegrationTests\obj\Release\n
 C:\Mes Projets\Church Maagement\ChurchManager.Api.IntegrationTests\obj\Release\net8.0\ChurchManager.Api.IntegrationTests.pdb
 C:\Mes Projets\Church Maagement\ChurchManager.Api.IntegrationTests\obj\Release\net8.0\ChurchManager.Api.IntegrationTests.genruntimeconfig.cache
 C:\Mes Projets\Church Maagement\ChurchManager.Api.IntegrationTests\obj\Release\net8.0\ref\ChurchManager.Api.IntegrationTests.dll
+C:\Mes Projets\Church Maagement\ChurchManager.Api.IntegrationTests\obj\Release\net8.0\ChurchManager.Api.IntegrationTests.sourcelink.json

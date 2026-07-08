@@ -1,3 +1,4 @@
+﻿using ChurchManager.Api.Authorization;
 using ChurchManager.Api.Contracts.Auth;
 using ChurchManager.Api.Data;
 using ChurchManager.Api.Models.Auth;
@@ -16,6 +17,7 @@ public class AuthController(
     IPasswordHasher<Utilisateur> passwordHasher,
     IJwtTokenService jwtTokenService) : ControllerBase
 {
+    [Authorize(Policy = AuthorizationPolicies.CanCreate)]
     [HttpPost("register")]
     public async Task<IActionResult> Register([FromBody] RegisterRequest request)
     {
@@ -59,6 +61,8 @@ public class AuthController(
         var username = request.Username.Trim().ToLowerInvariant();
         var user = await context.Utilisateurs
             .Include(u => u.Profil)
+                .ThenInclude(p => p!.ProfilPermissions)
+                    .ThenInclude(pp => pp.Permission)
             .FirstOrDefaultAsync(u => u.Username == username);
 
         if (user is null || !user.Actif)
@@ -73,11 +77,19 @@ public class AuthController(
         }
 
         var role = user.Profil?.Libelle ?? "User";
-        var token = jwtTokenService.GenerateToken(user, role);
+        var permissions = user.Profil?.ProfilPermissions
+            .Select(pp => pp.Permission?.Code)
+            .Where(code => !string.IsNullOrWhiteSpace(code))
+            .Select(code => code!)
+            .ToArray()
+            ?? Array.Empty<string>();
+
+        var token = jwtTokenService.GenerateToken(user, role, permissions);
 
         return Ok(new
         {
             token,
+            permissions,
             utilisateur = new
             {
                 user.UtilisateurId,
@@ -95,7 +107,12 @@ public class AuthController(
         {
             userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value,
             username = User.Identity?.Name,
-            profil = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value
+            profil = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value,
+            permissions = User.Claims
+                .Where(c => c.Type == AuthorizationPolicies.PermissionClaimType)
+                .Select(c => c.Value)
+                .Distinct()
+                .ToArray()
         });
     }
 }

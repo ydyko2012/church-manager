@@ -1,6 +1,7 @@
-using System.IdentityModel.Tokens.Jwt;
+﻿using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using ChurchManager.Api.Authorization;
 using ChurchManager.Api.Models.Auth;
 using Microsoft.IdentityModel.Tokens;
 
@@ -8,7 +9,7 @@ namespace ChurchManager.Api.Services.Auth;
 
 public class JwtTokenService(IConfiguration configuration) : IJwtTokenService
 {
-    public string GenerateToken(Utilisateur utilisateur, string profil)
+    public string GenerateToken(Utilisateur utilisateur, string profil, IEnumerable<string> permissions)
     {
         var jwtConfig = configuration.GetSection("Jwt");
         var secret = jwtConfig["Key"] ?? throw new InvalidOperationException("Jwt:Key is missing in configuration.");
@@ -25,6 +26,11 @@ public class JwtTokenService(IConfiguration configuration) : IJwtTokenService
             new(ClaimTypes.Role, profil),
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
         };
+
+        foreach (var permission in permissions.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            claims.Add(new Claim(AuthorizationPolicies.PermissionClaimType, permission));
+        }
 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secret));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);

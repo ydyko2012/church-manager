@@ -1,0 +1,848 @@
+{
+  "info": {
+    "name": "Church Manager API - Complete Collection",
+    "description": "Complete API endpoints for Church Management System - Phase 1-3 + Auth + Settings",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@church.com\",\n  \"password\": \"AdminPass@123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/auth/logout",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "auth", "logout"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/auth/me",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "auth", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Members - Phase 1",
+      "item": [
+        {
+          "name": "Get All Members",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/membres?skip=0&take=50",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "membres"],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "take",
+                  "value": "50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Member by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/membres/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "membres", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Member",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifiant\": \"MBR20260706001\",\n  \"matricule\": \"MAT001\",\n  \"code\": \"CODE001\",\n  \"sexeId\": 1,\n  \"dateNaissance\": \"1990-01-15\",\n  \"situationMatrimonialeId\": 1,\n  \"modeContactId\": 1,\n  \"telephone\": \"06 12 34 56 78\",\n  \"email\": \"membre@example.com\",\n  \"adresse\": \"123 Rue de l'Église\",\n  \"codePostal\": \"75001\",\n  \"ville\": \"Paris\",\n  \"statut\": \"En règle\",\n  \"dateEntree\": \"2024-01-01\",\n  \"estActif\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/membres",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "membres"]
+            }
+          }
+        },
+        {
+          "name": "Update Member",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifiant\": \"MBR20260706001_UPDATED\",\n  \"matricule\": \"MAT001_UPDATED\",\n  \"code\": \"CODE001_UPDATED\",\n  \"sexeId\": 1,\n  \"dateNaissance\": \"1990-01-15\",\n  \"situationMatrimonialeId\": 1,\n  \"modeContactId\": 1,\n  \"telephone\": \"06 12 34 56 78\",\n  \"email\": \"membre_updated@example.com\",\n  \"adresse\": \"123 Rue de l'Église\",\n  \"codePostal\": \"75001\",\n  \"ville\": \"Paris\",\n  \"statut\": \"En règle\",\n  \"dateEntree\": \"2024-01-01\",\n  \"estActif\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/membres/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "membres", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Member",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/membres/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "membres", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Persons",
+      "item": [
+        {
+          "name": "Get All Persons",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/personnes?skip=0&take=50",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "personnes"],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "take",
+                  "value": "50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Person by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/personnes/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "personnes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Person Physical",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifiant\": \"PERS20260706001\",\n  \"nom\": \"Dupont\",\n  \"prenom\": \"Jean\",\n  \"nomJeuneFille\": \"\",\n  \"sexeId\": 1,\n  \"dateNaissance\": \"1980-05-20\",\n  \"lieuNaissance\": \"Paris\",\n  \"situationMatrimonialeId\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/personnes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "personnes"]
+            }
+          }
+        },
+        {
+          "name": "Update Person",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifiant\": \"PERS20260706001_UPDATED\",\n  \"nom\": \"Dupont\",\n  \"prenom\": \"Jean-Pierre\",\n  \"nomJeuneFille\": \"\",\n  \"sexeId\": 1,\n  \"dateNaissance\": \"1980-05-20\",\n  \"lieuNaissance\": \"Paris\",\n  \"situationMatrimonialeId\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/personnes/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "personnes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Person",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/personnes/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "personnes", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Organisations - Phase 2",
+      "item": [
+        {
+          "name": "Get All Organisations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/organisations?skip=0&take=50",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "organisations"],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "take",
+                  "value": "50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Organisation by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/organisations/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "organisations", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Organisation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"ORG20260706001\",\n  \"libelle\": \"Chorale Église\",\n  \"description\": \"Département de la chorale paroissiale\",\n  \"typeOrganisationId\": 1,\n  \"telephone\": \"06 12 34 56 78\",\n  \"email\": \"chorale@church.com\",\n  \"adresse\": \"123 Rue de l'Église\",\n  \"codePostal\": \"75001\",\n  \"ville\": \"Paris\",\n  \"estActif\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/organisations",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "organisations"]
+            }
+          }
+        },
+        {
+          "name": "Update Organisation",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"ORG20260706001_UPDATED\",\n  \"libelle\": \"Chorale Église - Updated\",\n  \"description\": \"Département de la chorale paroissiale (Updated)\",\n  \"typeOrganisationId\": 1,\n  \"telephone\": \"06 12 34 56 78\",\n  \"email\": \"chorale@church.com\",\n  \"adresse\": \"123 Rue de l'Église\",\n  \"codePostal\": \"75001\",\n  \"ville\": \"Paris\",\n  \"estActif\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/organisations/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "organisations", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Organisation",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/organisations/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "organisations", "1"]
+            }
+          }
+        },
+        {
+          "name": "Assign Member to Organisation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"membreId\": 1,\n  \"organisationId\": 1,\n  \"role\": \"Membre\",\n  \"dateDebut\": \"2024-01-01\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/organisations/1/members",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "organisations", "1", "members"]
+            }
+          }
+        },
+        {
+          "name": "Get Organisation Members",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/organisations/1/members",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "organisations", "1", "members"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Events - Phase 3",
+      "item": [
+        {
+          "name": "Get All Events",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/evenements?skip=0&take=50",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "evenements"],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "take",
+                  "value": "50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Event by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/evenements/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "evenements", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"EVT20260706001\",\n  \"titre\": \"Dimanche Culte Principal\",\n  \"description\": \"Culte dominical avec prédication\",\n  \"dateEvenement\": \"2026-07-12T10:00:00\",\n  \"heureDebut\": \"10:00:00\",\n  \"heureFin\": \"12:00:00\",\n  \"lieu\": \"Chapelle Principale\",\n  \"adresseComplete\": \"123 Rue de l'Église, Paris\",\n  \"ville\": \"Paris\",\n  \"codePostal\": \"75001\",\n  \"localisationMap\": \"https://maps.google.com/?q=123+Rue+de+Eglise\",\n  \"typeEvenementId\": 1,\n  \"organisationId\": 1,\n  \"statutEvenement\": \"Planifié\",\n  \"capaciteMaximum\": 200,\n  \"estPublic\": true,\n  \"estVirtuel\": false,\n  \"lienVirtuel\": null\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/evenements",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "evenements"]
+            }
+          }
+        },
+        {
+          "name": "Update Event",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"EVT20260706001\",\n  \"titre\": \"Dimanche Culte Principal - Updated\",\n  \"description\": \"Culte dominical avec prédication - Updated\",\n  \"dateEvenement\": \"2026-07-12T10:00:00\",\n  \"heureDebut\": \"10:00:00\",\n  \"heureFin\": \"12:00:00\",\n  \"lieu\": \"Chapelle Principale\",\n  \"adresseComplete\": \"123 Rue de l'Église, Paris\",\n  \"ville\": \"Paris\",\n  \"codePostal\": \"75001\",\n  \"localisationMap\": \"https://maps.google.com/?q=123+Rue+de+Eglise\",\n  \"typeEvenementId\": 1,\n  \"organisationId\": 1,\n  \"statutEvenement\": \"Planifié\",\n  \"capaciteMaximum\": 250,\n  \"estPublic\": true,\n  \"estVirtuel\": false,\n  \"lienVirtuel\": null\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/evenements/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "evenements", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Event",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/evenements/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "evenements", "1"]
+            }
+          }
+        },
+        {
+          "name": "Add Participant to Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"membreId\": 1,\n  \"personneId\": null,\n  \"statutParticipation\": \"Confirmé\",\n  \"estPresent\": false,\n  \"remarques\": \"Membre actif confirmé\",\n  \"nombreAccompagnants\": 2\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/evenements/1/participants",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "evenements", "1", "participants"]
+            }
+          }
+        },
+        {
+          "name": "Get Event Participants",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/evenements/1/participants",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "evenements", "1", "participants"]
+            }
+          }
+        },
+        {
+          "name": "Get Event Participant by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/evenements/1/participants/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "evenements", "1", "participants", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Event Participant",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"membreId\": 1,\n  \"personneId\": null,\n  \"statutParticipation\": \"Confirmé\",\n  \"estPresent\": true,\n  \"remarques\": \"Présent au culte\",\n  \"nombreAccompagnants\": 2\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/evenements/1/participants/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "evenements", "1", "participants", "1"]
+            }
+          }
+        },
+        {
+          "name": "Remove Event Participant",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/evenements/1/participants/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "evenements", "1", "participants", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reference Data",
+      "item": [
+        {
+          "name": "Get All Event Types",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/typeevenements",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "typeevenements"]
+            }
+          }
+        },
+        {
+          "name": "Get All Organisation Types",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/typeorganisations",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "typeorganisations"]
+            }
+          }
+        },
+        {
+          "name": "Get All Genders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/sexes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "sexes"]
+            }
+          }
+        },
+        {
+          "name": "Get All Marital Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/situationsmatrimoniales",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "situationsmatrimoniales"]
+            }
+          }
+        },
+        {
+          "name": "Get All Contact Modes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/modecontacts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "modecontacts"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}

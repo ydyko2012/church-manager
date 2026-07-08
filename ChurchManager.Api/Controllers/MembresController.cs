@@ -1,3 +1,4 @@
+﻿using ChurchManager.Api.Authorization;
 using ChurchManager.Api.Data;
 using ChurchManager.Api.Models.Members;
 using Microsoft.AspNetCore.Authorization;
@@ -11,6 +12,7 @@ namespace ChurchManager.Api.Controllers;
 [Route("api/membres")]
 public class MembresController(ChurchManagerContext context) : ControllerBase
 {
+    [Authorize(Policy = AuthorizationPolicies.CanRead)]
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Membre>>> GetAll()
     {
@@ -24,6 +26,7 @@ public class MembresController(ChurchManagerContext context) : ControllerBase
         return Ok(membres);
     }
 
+    [Authorize(Policy = AuthorizationPolicies.CanRead)]
     [HttpGet("{id:int}")]
     public async Task<ActionResult<Membre>> GetById(int id)
     {
@@ -35,6 +38,7 @@ public class MembresController(ChurchManagerContext context) : ControllerBase
         return membre is null ? NotFound() : Ok(membre);
     }
 
+    [Authorize(Policy = AuthorizationPolicies.CanCreate)]
     [HttpPost]
     public async Task<ActionResult<Membre>> Create([FromBody] Membre membre)
     {
@@ -60,6 +64,7 @@ public class MembresController(ChurchManagerContext context) : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = membre.MembreId }, membre);
     }
 
+    [Authorize(Policy = AuthorizationPolicies.CanUpdate)]
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Update(int id, [FromBody] Membre payload)
     {
@@ -86,6 +91,7 @@ public class MembresController(ChurchManagerContext context) : ControllerBase
         return NoContent();
     }
 
+    [Authorize(Policy = AuthorizationPolicies.CanDelete)]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {

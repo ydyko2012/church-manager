@@ -4,8 +4,9 @@ services:
     container_name: churchmanager-sql
     environment:
       ACCEPT_EULA: "Y"
-      MSSQL_SA_PASSWORD: "ChurchManager#2026"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
       MSSQL_PID: "Developer"
+      MSSQL_MEMORY_LIMIT_MB: 2048
     ports:
       - "14333:1433"
     volumes:
@@ -15,6 +16,58 @@ services:
       interval: 15s
       timeout: 5s
       retries: 10
+      start_period: 20s
+    networks:
+      - churchmanager-network
+    restart: on-failure:5
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  churchmanager-api:
+    build:
+      context: ./ChurchManager.Api
+      dockerfile: Dockerfile
+    image: churchmanager-api:latest
+    container_name: churchmanager-api
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Docker
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Server=churchmanager-sql,1433;Database=ChurchManagerDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False;MultipleActiveResultSets=true"
+      Jwt__Key: "${JWT_KEY}"
+      Jwt__Issuer: "${JWT_ISSUER}"
+      Jwt__Audience: "${JWT_AUDIENCE}"
+      Jwt__ExpiresInMinutes: "${JWT_EXPIRES_MINUTES}"
+    depends_on:
+      churchmanager-sql:
+        condition: service_healthy
+    networks:
+      - churchmanager-network
+    restart: on-failure:5
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "5"
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/api/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
 
 volumes:
   churchmanager-sqldata:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./data/sql
+
+networks:
+  churchmanager-network:
+    driver: bridge

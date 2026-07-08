@@ -5,7 +5,14 @@ public class PersonnePhysique
     public int PersonneId { get; set; }
     public string? Nom { get; set; }
     public string? Prenom { get; set; }
+    public string? NomCourant { get; set; }
     public string? NomJeuneFille { get; set; }
+    public string? Civilite { get; set; }
+    
+    // Nouveaux champs Phase 1
+    public byte[]? Photo { get; set; }
+    public string? Image { get; set; }
+    
     public int? SexeId { get; set; }
     public DateOnly? DateNaissance { get; set; }
     public string? LieuNaissance { get; set; }

@@ -1,0 +1,12 @@
+# Overrides pour le développement local uniquement (non utilisé en CI/Prod)
+services:
+  churchmanager-sql:
+    ports:
+      - "14333:1433"
+
+  churchmanager-api:
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Docker
+      ASPNETCORE_URLS: "http://+:8080"

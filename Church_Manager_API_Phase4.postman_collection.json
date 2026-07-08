@@ -1,0 +1,968 @@
+{
+  "info": {
+    "name": "Church Manager API - Complete (Phase 1-4)",
+    "description": "Complete API collection: Authentication, Members, Persons, Organisations, Events, General Settings",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"admin@church.com\", \"password\": \"AdminPass@123\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/logout",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "logout"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Members - Phase 1",
+      "item": [
+        {
+          "name": "Get All Members",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/membres?skip=0&take=50",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "membres"],
+              "query": [
+                {"key": "skip", "value": "0"},
+                {"key": "take", "value": "50"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Member by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/membres/1",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "membres", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Member",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"MEM001\", \"prenom\": \"Jean\", \"nom\": \"Dupont\", \"email\": \"jean@example.com\", \"telephone\": \"+33123456789\", \"sexeId\": 1, \"dateNaissance\": \"1990-01-15T00:00:00Z\", \"organisationId\": 1}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/membres",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "membres"]
+            }
+          }
+        },
+        {
+          "name": "Update Member",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"MEM001\", \"prenom\": \"Jean\", \"nom\": \"Dupont\", \"email\": \"jean.dupont@example.com\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/membres/1",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "membres", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Member",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/membres/1",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "membres", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Persons - Phase 1",
+      "item": [
+        {
+          "name": "Get All Persons",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/personnes?skip=0&take=50",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "personnes"],
+              "query": [
+                {"key": "skip", "value": "0"},
+                {"key": "take", "value": "50"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Person by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/personnes/1",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "personnes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Person",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"identifiant\": \"PERS001\", \"nomCourant\": \"Jean Dupont\", \"nomUsage\": \"Dupont\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/personnes",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "personnes"]
+            }
+          }
+        },
+        {
+          "name": "Update Person",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"identifiant\": \"PERS001\", \"nomCourant\": \"Jean Marie Dupont\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/personnes/1",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "personnes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Person",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/personnes/1",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "personnes", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Organisations - Phase 2",
+      "item": [
+        {
+          "name": "Get All Organisations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/organisations?skip=0&take=50",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "organisations"],
+              "query": [
+                {"key": "skip", "value": "0"},
+                {"key": "take", "value": "50"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Organisation by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/organisations/1",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "organisations", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Organisation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"ORG001\", \"nom\": \"Église Principale\", \"description\": \"Église principale\", \"typeOrganisationId\": 1}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/organisations",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "organisations"]
+            }
+          }
+        },
+        {
+          "name": "Update Organisation",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"ORG001\", \"nom\": \"Église Principale - Centre\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/organisations/1",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "organisations", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Organisation",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/organisations/1",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "organisations", "1"]
+            }
+          }
+        },
+        {
+          "name": "Assign Member to Organisation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"membreId\": 1, \"role\": \"Membre\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/organisations/1/members",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "organisations", "1", "members"]
+            }
+          }
+        },
+        {
+          "name": "Get Organisation Members",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/organisations/1/members",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "organisations", "1", "members"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Events - Phase 3",
+      "item": [
+        {
+          "name": "Get All Events",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/evenements?skip=0&take=50",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "evenements"],
+              "query": [
+                {"key": "skip", "value": "0"},
+                {"key": "take", "value": "50"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Event by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/evenements/1",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "evenements", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"EVT001\", \"titre\": \"Culte Dimanche\", \"typeEvenementId\": 1, \"organisationId\": 1, \"dateEvenement\": \"2026-07-12T10:00:00Z\", \"heureDebut\": \"10:00\", \"heureFin\": \"11:30\", \"lieu\": \"Salle principale\", \"estPublic\": true, \"capaciteMaximum\": 150}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/evenements",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "evenements"]
+            }
+          }
+        },
+        {
+          "name": "Update Event",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"EVT001\", \"titre\": \"Culte Dimanche - Matin\", \"typeEvenementId\": 1}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/evenements/1",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "evenements", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Event",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/evenements/1",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "evenements", "1"]
+            }
+          }
+        },
+        {
+          "name": "Add Event Participant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"membreId\": 1, \"statutParticipation\": \"Confirmé\", \"nombreAccompagnants\": 0}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/evenements/1/participants",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "evenements", "1", "participants"]
+            }
+          }
+        },
+        {
+          "name": "Get Event Participants",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/evenements/1/participants",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "evenements", "1", "participants"]
+            }
+          }
+        },
+        {
+          "name": "Get Event Participant",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/evenements/1/participants/1",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "evenements", "1", "participants", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Event Participant",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"statutParticipation\": \"Confirmé\", \"estPresent\": true}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/evenements/1/participants/1",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "evenements", "1", "participants", "1"]
+            }
+          }
+        },
+        {
+          "name": "Remove Event Participant",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/evenements/1/participants/1",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "evenements", "1", "participants", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "General Settings - Phase 4",
+      "description": "Application parameters management (NEW)",
+      "item": [
+        {
+          "name": "Get All Parameters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/parametresgeneraux?skip=0&take=50",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "parametresgeneraux"],
+              "query": [
+                {"key": "skip", "value": "0"},
+                {"key": "take", "value": "50"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Parameters by Category",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/parametresgeneraux/par-categorie",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "parametresgeneraux", "par-categorie"]
+            }
+          }
+        },
+        {
+          "name": "Get Parameter by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/parametresgeneraux/1",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "parametresgeneraux", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Parameter by Code",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/parametresgeneraux/par-code/APP_NAME",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "parametresgeneraux", "par-code", "APP_NAME"]
+            }
+          }
+        },
+        {
+          "name": "Create Parameter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"EMAIL_FROM\", \"libelle\": \"Email d'envoi\", \"valeur\": \"noreply@church.com\", \"typeDonnee\": \"Email\", \"categorie\": \"Email\", \"estModifiable\": true, \"estActif\": true}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/parametresgeneraux",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "parametresgeneraux"]
+            }
+          }
+        },
+        {
+          "name": "Update Parameter",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"APP_NAME\", \"libelle\": \"Nom Application\", \"valeur\": \"Church Manager API\", \"typeDonnee\": \"String\", \"categorie\": \"Application\", \"estModifiable\": true}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/parametresgeneraux/1",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "parametresgeneraux", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Parameter Value Only",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"valeur\": \"2.1.0\"}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/parametresgeneraux/1/valeur",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "parametresgeneraux", "1", "valeur"]
+            }
+          }
+        },
+        {
+          "name": "Reset Parameter to Default",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/parametresgeneraux/1/reinitialiser",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "parametresgeneraux", "1", "reinitialiser"]
+            }
+          }
+        },
+        {
+          "name": "Delete Parameter",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/parametresgeneraux/1",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "parametresgeneraux", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Categories List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/parametresgeneraux/categories/liste",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "parametresgeneraux", "categories", "liste"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reference Data",
+      "item": [
+        {
+          "name": "Get Event Types",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/typeevenements",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "typeevenements"]
+            }
+          }
+        },
+        {
+          "name": "Get Organisation Types",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/typeorganisations",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "typeorganisations"]
+            }
+          }
+        },
+        {
+          "name": "Get Genders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/sexes",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "sexes"]
+            }
+          }
+        },
+        {
+          "name": "Get Marital Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/situationsmatrimoniales",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "situationsmatrimoniales"]
+            }
+          }
+        },
+        {
+          "name": "Get Contact Modes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/modecontacts",
+              "protocol": "http",
+              "host": ["{{base_url}}"],
+              "path": ["api", "modecontacts"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

@@ -161,6 +161,107 @@ namespace ChurchManager.Api.Migrations
                     b.ToTable("Utilisateurs");
                 });
 
+            modelBuilder.Entity("ChurchManager.Api.Models.Core.ModeContact", b =>
+                {
+                    b.Property<int>("ModeContactId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ModeContactId"));
+
+                    b.Property<string>("AdressePostale")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("AutreAdresse")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("EmailPersonnel")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<string>("EmailProfessionnel")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<string>("Facebook")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<string>("FaxBureau")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("FaxDomicile")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Instagram")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<int>("IsDeleted")
+                        .HasColumnType("int");
+
+                    b.Property<string>("LinkedIn")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<string>("LocalisationMap")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("PersonneId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Quartier")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<string>("SiteWeb")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<string>("TelephonePrincipal")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("TelephoneSecondaire")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("TikTok")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<string>("Twitter")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UserIdModified")
+                        .HasColumnType("int");
+
+                    b.Property<string>("WhatsApp")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("ModeContactId");
+
+                    b.HasIndex("PersonneId");
+
+                    b.ToTable("ModeContacts");
+                });
+
             modelBuilder.Entity("ChurchManager.Api.Models.Core.Personne", b =>
                 {
                     b.Property<int>("PersonneId")
@@ -253,6 +354,10 @@ namespace ChurchManager.Api.Migrations
                     b.Property<int>("PersonneId")
                         .HasColumnType("int");
 
+                    b.Property<string>("Civilite")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
                     b.Property<DateTime>("DateCreated")
                         .HasColumnType("datetime2");
 
@@ -274,11 +379,15 @@ namespace ChurchManager.Api.Migrations
                     b.Property<bool>("Handicap")
                         .HasColumnType("bit");
 
+                    b.Property<string>("Image")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("IsDeleted")
                         .HasColumnType("int");
 
                     b.Property<string>("LieuNaissance")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
 
                     b.Property<int?>("LieuNaissanceId")
                         .HasColumnType("int");
@@ -287,13 +396,23 @@ namespace ChurchManager.Api.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Nom")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<string>("NomCourant")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
 
                     b.Property<string>("NomJeuneFille")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<byte[]>("Photo")
+                        .HasColumnType("varbinary(max)");
 
                     b.Property<string>("Prenom")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
 
                     b.Property<int?>("PrincipalId")
                         .HasColumnType("int");
@@ -321,18 +440,23 @@ namespace ChurchManager.Api.Migrations
                     b.ToTable("PersonnesPhysiques");
                 });
 
-            modelBuilder.Entity("ChurchManager.Api.Models.Events.Evenement", b =>
+            modelBuilder.Entity("ChurchManager.Api.Models.Core.Sexe", b =>
                 {
-                    b.Property<int>("EvenementId")
+                    b.Property<int>("SexeId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EvenementId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SexeId"));
 
-                    b.Property<DateTime>("DateDebut")
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<DateTime>("DateCreated")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime?>("DateFin")
+                    b.Property<DateTime?>("DateModified")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
@@ -341,8 +465,235 @@ namespace ChurchManager.Api.Migrations
                     b.Property<int>("IsDeleted")
                         .HasColumnType("int");
 
-                    b.Property<string>("Lieu")
+                    b.Property<string>("Libelle")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UserIdModified")
+                        .HasColumnType("int");
+
+                    b.HasKey("SexeId");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("Sexes");
+                });
+
+            modelBuilder.Entity("ChurchManager.Api.Models.Core.SituationMatrimoniale", b =>
+                {
+                    b.Property<int>("SituationMatrimonialeId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SituationMatrimonialeId"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("IsDeleted")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Libelle")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UserIdModified")
+                        .HasColumnType("int");
+
+                    b.HasKey("SituationMatrimonialeId");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("SituationsMatrimoniales");
+                });
+
+            modelBuilder.Entity("ChurchManager.Api.Models.Core.TypeEvenement", b =>
+                {
+                    b.Property<int>("TypeEvenementId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TypeEvenementId"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("IsDeleted")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Libelle")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UserIdModified")
+                        .HasColumnType("int");
+
+                    b.HasKey("TypeEvenementId");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("TypeEvenements");
+                });
+
+            modelBuilder.Entity("ChurchManager.Api.Models.Core.TypeOrganisation", b =>
+                {
+                    b.Property<int>("TypeOrganisationId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TypeOrganisationId"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("IsDeleted")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Libelle")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UserIdModified")
+                        .HasColumnType("int");
+
+                    b.HasKey("TypeOrganisationId");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("TypeOrganisations");
+                });
+
+            modelBuilder.Entity("ChurchManager.Api.Models.Events.Evenement", b =>
+                {
+                    b.Property<int>("EvenementId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EvenementId"));
+
+                    b.Property<string>("AdresseComplete")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("CapaciteMaximum")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("CodePostal")
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<int?>("CreatedByUtilisateurId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("DateCreation")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateEvenement")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateModification")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<bool>("EstPublic")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EstVirtuel")
+                        .HasColumnType("bit");
+
+                    b.Property<TimeSpan?>("HeureDebut")
+                        .HasColumnType("time");
+
+                    b.Property<TimeSpan?>("HeureFin")
+                        .HasColumnType("time");
+
+                    b.Property<int>("IsDeleted")
+                        .HasColumnType("int");
+
+                    b.Property<string>("LienVirtuel")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Lieu")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<string>("LocalisationMap")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int?>("ModifiedByUtilisateurId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("OrganisationId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("StatutEvenement")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Titre")
                         .IsRequired()
@@ -352,7 +703,20 @@ namespace ChurchManager.Api.Migrations
                     b.Property<int?>("TypeEvenementId")
                         .HasColumnType("int");
 
+                    b.Property<string>("Ville")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
                     b.HasKey("EvenementId");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.HasIndex("DateEvenement");
+
+                    b.HasIndex("OrganisationId");
+
+                    b.HasIndex("TypeEvenementId");
 
                     b.ToTable("Evenements");
                 });
@@ -365,8 +729,23 @@ namespace ChurchManager.Api.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EvenementParticipantId"));
 
-                    b.Property<DateTime>("DateInscription")
+                    b.Property<int?>("CreatedByUtilisateurId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("DateArrivee")
                         .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateCreation")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateDepart")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateModification")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("EstPresent")
+                        .HasColumnType("bit");
 
                     b.Property<int>("EvenementId")
                         .HasColumnType("int");
@@ -374,15 +753,29 @@ namespace ChurchManager.Api.Migrations
                     b.Property<int?>("MembreId")
                         .HasColumnType("int");
 
+                    b.Property<int?>("ModifiedByUtilisateurId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("NombreAccompagnants")
+                        .HasColumnType("int");
+
                     b.Property<int?>("PersonneId")
                         .HasColumnType("int");
 
-                    b.Property<bool>("Presence")
-                        .HasColumnType("bit");
+                    b.Property<string>("Remarques")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("StatutParticipation")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.HasKey("EvenementParticipantId");
 
-                    b.HasIndex("EvenementId");
+                    b.HasIndex("EvenementId", "MembreId")
+                        .IsUnique()
+                        .HasFilter("[MembreId] IS NOT NULL");
 
                     b.ToTable("EvenementParticipants");
                 });
@@ -397,6 +790,12 @@ namespace ChurchManager.Api.Migrations
 
                     b.Property<string>("Code")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("DateBaptemeEau")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateBaptemeFeu")
+                        .HasColumnType("datetime2");
 
                     b.Property<DateTime>("DateCreated")
                         .HasColumnType("datetime2");
@@ -416,6 +815,13 @@ namespace ChurchManager.Api.Migrations
                     b.Property<bool>("EstActif")
                         .HasColumnType("bit");
 
+                    b.Property<int?>("EstUnEnfant")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Fonction")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
                     b.Property<string>("Identifiant")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -425,12 +831,16 @@ namespace ChurchManager.Api.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Matricule")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<int?>("OrganisationId")
                         .HasColumnType("int");
 
                     b.Property<int>("PersonneId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ProfessionId")
                         .HasColumnType("int");
 
                     b.Property<int?>("Questionnaire")
@@ -465,10 +875,45 @@ namespace ChurchManager.Api.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MembreOrganisationId"));
 
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateDebut")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateFin")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateModified")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("EstActif")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EstResponsable")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Fonction")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<int>("IsDeleted")
+                        .HasColumnType("int");
+
                     b.Property<int>("MembreId")
                         .HasColumnType("int");
 
                     b.Property<int>("OrganisationId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Titre")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UserIdModified")
                         .HasColumnType("int");
 
                     b.HasKey("MembreOrganisationId");
@@ -489,12 +934,47 @@ namespace ChurchManager.Api.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OrganisationId"));
 
+                    b.Property<string>("AdressePostale")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("AutreAdresse")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
                     b.Property<string>("Code")
+                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateEtablissement")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateModified")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("EmailPrincipal")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<string>("EmailSecondaire")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<string>("Identifiant")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("IdentifiantEglise")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<int>("IsDeleted")
                         .HasColumnType("int");
@@ -504,10 +984,65 @@ namespace ChurchManager.Api.Migrations
                         .HasMaxLength(254)
                         .HasColumnType("nvarchar(254)");
 
-                    b.Property<string>("TypeOrganisation")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<string>("LocalisationMap")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("NomCourant")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<string>("NumeroRegistre")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("OrganisationSourceId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Quartier")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<string>("RaisonSociale")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<string>("Sigle")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("SiteWeb")
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<string>("TelephonePrincipal")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("TelephoneSecondaire")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int?>("TypeOrganisationId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UserIdModified")
+                        .HasColumnType("int");
 
                     b.HasKey("OrganisationId");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.HasIndex("Identifiant")
+                        .IsUnique();
+
+                    b.HasIndex("OrganisationSourceId");
+
+                    b.HasIndex("TypeOrganisationId");
 
                     b.ToTable("Organisations");
                 });
@@ -602,23 +1137,91 @@ namespace ChurchManager.Api.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ParametreGeneralId"));
 
+                    b.Property<string>("Categorie")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
                     b.Property<string>("Cle")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("ConstraintesValidation")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int?>("CreatedByUtilisateurId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateCreation")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DateModification")
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("DateModified")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("EstActif")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EstModifiable")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EstRequis")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("EstSensible")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Libelle")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<int?>("ModifiedByUtilisateurId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("OptionsPossibles")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<int>("OrdreAffichage")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Remarques")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("TypeDonnee")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("Valeur")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("ValeurParDefaut")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
 
                     b.HasKey("ParametreGeneralId");
 
@@ -677,6 +1280,17 @@ namespace ChurchManager.Api.Migrations
                     b.Navigation("Profil");
                 });
 
+            modelBuilder.Entity("ChurchManager.Api.Models.Core.ModeContact", b =>
+                {
+                    b.HasOne("ChurchManager.Api.Models.Core.Personne", "Personne")
+                        .WithMany()
+                        .HasForeignKey("PersonneId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Personne");
+                });
+
             modelBuilder.Entity("ChurchManager.Api.Models.Core.PersonneMorale", b =>
                 {
                     b.HasOne("ChurchManager.Api.Models.Core.Personne", "Personne")
@@ -697,6 +1311,23 @@ namespace ChurchManager.Api.Migrations
                         .IsRequired();
 
                     b.Navigation("Personne");
+                });
+
+            modelBuilder.Entity("ChurchManager.Api.Models.Events.Evenement", b =>
+                {
+                    b.HasOne("ChurchManager.Api.Models.Members.Organisation", "OrganisationNav")
+                        .WithMany()
+                        .HasForeignKey("OrganisationId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("ChurchManager.Api.Models.Core.TypeEvenement", "TypeEvenementNav")
+                        .WithMany("Evenements")
+                        .HasForeignKey("TypeEvenementId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("OrganisationNav");
+
+                    b.Navigation("TypeEvenementNav");
                 });
 
             modelBuilder.Entity("ChurchManager.Api.Models.Events.EvenementParticipant", b =>
@@ -747,6 +1378,23 @@ namespace ChurchManager.Api.Migrations
                     b.Navigation("Organisation");
                 });
 
+            modelBuilder.Entity("ChurchManager.Api.Models.Members.Organisation", b =>
+                {
+                    b.HasOne("ChurchManager.Api.Models.Members.Organisation", "OrganisationSource")
+                        .WithMany("OrganisationsEnfants")
+                        .HasForeignKey("OrganisationSourceId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("ChurchManager.Api.Models.Core.TypeOrganisation", "TypeOrganisationNav")
+                        .WithMany("Organisations")
+                        .HasForeignKey("TypeOrganisationId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("OrganisationSource");
+
+                    b.Navigation("TypeOrganisationNav");
+                });
+
             modelBuilder.Entity("ChurchManager.Api.Models.Auth.Fonctionnalite", b =>
                 {
                     b.Navigation("ProfilFonctionnalites");
@@ -773,6 +1421,16 @@ namespace ChurchManager.Api.Migrations
                     b.Navigation("PersonnePhysique");
                 });
 
+            modelBuilder.Entity("ChurchManager.Api.Models.Core.TypeEvenement", b =>
+                {
+                    b.Navigation("Evenements");
+                });
+
+            modelBuilder.Entity("ChurchManager.Api.Models.Core.TypeOrganisation", b =>
+                {
+                    b.Navigation("Organisations");
+                });
+
             modelBuilder.Entity("ChurchManager.Api.Models.Events.Evenement", b =>
                 {
                     b.Navigation("Participants");
@@ -786,6 +1444,8 @@ namespace ChurchManager.Api.Migrations
             modelBuilder.Entity("ChurchManager.Api.Models.Members.Organisation", b =>
                 {
                     b.Navigation("MembreOrganisations");
+
+                    b.Navigation("OrganisationsEnfants");
                 });
 #pragma warning restore 612, 618
         }

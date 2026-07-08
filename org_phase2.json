@@ -1,0 +1,20 @@
+{
+  "libelle": "Centre d'Accueil Phase 2",
+  "code": "CENTRE_ACC_2",
+  "description": "Test de la nouvelle schema Phase 2",
+  "isDeleted": 0,
+  "typeOrganisationId": 1,
+  "nomCourant": "Centre",
+  "raisonSociale": "Centre d'Accueil Principal",
+  "sigle": "CAP",
+  "identifiant": "ORG_2026_001",
+  "telephonePrincipal": "+237600000000",
+  "telephoneSecondaire": "+237611111111",
+  "emailPrincipal": "centre@eglise.com",
+  "emailSecondaire": "contact@eglise.com",
+  "siteWeb": "http://centre.eglise.com",
+  "adressePostale": "123 Rue Principale",
+  "quartier": "Centre-ville",
+  "autreAdresse": "BP 100",
+  "localisationMap": "https://maps.google.com/..."
+}

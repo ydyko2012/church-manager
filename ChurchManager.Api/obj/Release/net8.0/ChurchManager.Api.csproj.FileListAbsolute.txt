@@ -138,3 +138,4 @@ C:\Mes Projets\Church Maagement\ChurchManager.Api\obj\Release\net8.0\refint\Chur
 C:\Mes Projets\Church Maagement\ChurchManager.Api\obj\Release\net8.0\ChurchManager.Api.pdb
 C:\Mes Projets\Church Maagement\ChurchManager.Api\obj\Release\net8.0\ChurchManager.Api.genruntimeconfig.cache
 C:\Mes Projets\Church Maagement\ChurchManager.Api\obj\Release\net8.0\ref\ChurchManager.Api.dll
+C:\Mes Projets\Church Maagement\ChurchManager.Api\obj\Release\net8.0\ChurchManager.Api.sourcelink.json
