@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ChurchManager.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8a2f1e24cb4ec46d9d468f4306238e15c8886548")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+893b544efd184a5b3cc2ee207d46a73c4eb13837")]
 [assembly: System.Reflection.AssemblyProductAttribute("ChurchManager.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ChurchManager.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

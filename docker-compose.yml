@@ -63,10 +63,6 @@ services:
 volumes:
   churchmanager-sqldata:
     driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ./data/sql
 
 networks:
   churchmanager-network:

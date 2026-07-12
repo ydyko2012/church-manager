@@ -1,0 +1,10 @@
+> dans sql server
+localhost,14333
+sa
+ChurchManager#2026
+- a saisir dans le troisieme onglet
+TrustServerCertificate=True
+----------------------------------------------
+> dans powershell
+docker exec -it churchmanager-sql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "ChurchManager#2026" -C -d ChurchManagerDb -Q "SELECT UtilisateurId, Username, Actif, ProfilId FROM Utilisateurs;"
+ 

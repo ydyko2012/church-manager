@@ -119,6 +119,12 @@ app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapGet("/", () => Results.Ok(new
+{
+    message = "Church Manager API is running.",
+    docs = "/swagger",
+    health = "/api/health"
+})).ExcludeFromDescription();
 
 using (var scope = app.Services.CreateScope())
 {
